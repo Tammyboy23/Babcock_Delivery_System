@@ -1,33 +1,37 @@
-/*function GradeChecker(grade){
-    
-    if(grade >= 80 && grade <= 100) return "A";
-    if(grade <= 79 && grade >=60) return "B";
-    if(grade <= 59 && grade >=50) return "C";
-    if(grade <= 50) return "F";
-    if(grade < 0 || grade > 100) return "Invalid value";
-    if(typeof grade != "number" || isNaN(grade)) return "Invalid Data type";
-    
-}
-console.log(GradeChecker("me"));
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const getMonthName = require("./Quiz");
 
-function timestable(number) {
-    const product = [];
-    for(let i = 1; i <=12; i++){
-       product.push(number * i);
-    }
-       return product;
+test("returns January for 1", () => {
+  assert.equal(getMonthName(1), "January");
+});
 
-}
-console.log(timestable(2));*/
+test("returns May for 5", () => {
+  assert.equal(getMonthName(5), "May");
+});
 
-function countVowels(text){
-    const vowels = "aeiou";
-    const lower = text.toLowerCase();
-    let count = 0;
-    for(let i = 0; i < lower.length; i++){
-        if (vowels.includes(lower[i]));
-        count++;
-    }
-    return count;
-}
-console.log(countVowels("Brightea"));
+test("returns December for 12", () => {
+  assert.equal(getMonthName(12), "December");
+});
+
+test("returns all 12 months in order", () => {
+  const expected = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+  ];
+  expected.forEach((name, i) => {
+    assert.equal(getMonthName(i + 1), name);
+  });
+});
+
+test("returns 'Invalid month' for 13", () => {
+  assert.equal(getMonthName(13), "Invalid month");
+});
+
+test("returns 'Invalid month' for 0", () => {
+  assert.equal(getMonthName(0), "Invalid month");
+});
+
+test("returns 'Invalid month' for negative numbers", () => {
+  assert.equal(getMonthName(-3), "Invalid month");
+});
